@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malam Untuk Shinta | Dari Fajar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        /* Pemandangan Malam */
+        .night-scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom, #0a0f1e 0%, #1a1f2f 50%, #2d2a3a 100%);
+            overflow: hidden;
+        }
+
+        /* Bintang-bintang */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            opacity: var(--opacity);
+            width: var(--size);
+            height: var(--size);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: var(--opacity); }
+            50% { opacity: 1; }
+        }
+
+        /* Bintang jatuh */
+        .shooting-star {
+            position: absolute;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+            transform: rotate(-45deg);
+            animation: shoot 4s linear infinite;
+            opacity: 0;
+            z-index: 2;
+        }
+
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: 0;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 20px white;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translateX(0) translateY(0) rotate(-45deg);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(500px) translateY(500px) rotate(-45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Bulan */
+        .moon {
+            position: absolute;
+            top: 50px;
+            right: 100px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #fff9e6, #f4e9c0);
+            border-radius: 50%;
+            box-shadow: 0 0 50px #fff9e6, 0 0 100px rgba(255, 249, 230, 0.3);
+            z-index: 2;
+            animation: moonGlow 3s infinite alternate;
+        }
+
+        @keyframes moonGlow {
+            from { box-shadow: 0 0 50px #fff9e6, 0 0 100px rgba(255, 249, 230, 0.3); }
+            to { box-shadow: 0 0 70px #fff9e6, 0 0 150px rgba(255, 249, 230, 0.5); }
+        }
+
+        .moon-crater {
+            position: absolute;
+            background: rgba(180, 170, 140, 0.2);
+            border-radius: 50%;
+        }
+
+        .moon-crater:nth-child(1) {
+            top: 20px;
+            left: 15px;
+            width: 15px;
+            height: 15px;
+        }
+
+        .moon-crater:nth-child(2) {
+            top: 40px;
+            left: 40px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .moon-crater:nth-child(3) {
+            top: 15px;
+            left: 45px;
+            width: 10px;
+            height: 10px;
+        }
+
+        /* Awan malam */
+        .cloud {
+            position: absolute;
+            background: rgba(50, 55, 70, 0.3);
+            border-radius: 100px;
+            filter: blur(15px);
+            z-index: 2;
+        }
+
+        .cloud1 {
+            top: 100px;
+            left: 200px;
+            width: 200px;
+            height: 40px;
+            animation: drift 30s infinite linear;
+        }
+
+        .cloud2 {
+            bottom: 200px;
+            right: 150px;
+            width: 300px;
+            height: 50px;
+            animation: drift 40s infinite reverse;
+        }
+
+        @keyframes drift {
+            from { transform: translateX(-100px); }
+            to { transform: translateX(100px); }
+        }
+
+        /* Kota di malam hari */
+        .city-skyline {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            z-index: 3;
+        }
+
+        .building {
+            position: absolute;
+            bottom: 0;
+            width: 60px;
+            background: linear-gradient(to top, #2c3e50, #34495e);
+            border-top: 2px solid #f1c40f;
+        }
+
+        .building::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            width: 8px;
+            height: 8px;
+            background: #f1c40f;
+            border-radius: 50%;
+            box-shadow: 20px 15px #f1c40f, 35px 25px #f1c40f, 5px 40px #f1c40f, 25px 50px #f1c40f;
+            animation: windowFlicker 2s infinite alternate;
+        }
+
+        @keyframes windowFlicker {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+
+        .building1 { left: 10%; height: 150px; width: 40px; }
+        .building2 { left: 20%; height: 200px; width: 60px; }
+        .building3 { left: 30%; height: 120px; width: 45px; }
+        .building4 { left: 40%; height: 180px; width: 55px; }
+        .building5 { left: 50%; height: 220px; width: 70px; }
+        .building6 { left: 60%; height: 140px; width: 50px; }
+        .building7 { left: 70%; height: 190px; width: 65px; }
+        .building8 { left: 80%; height: 160px; width: 45px; }
+        .building9 { left: 90%; height: 130px; width: 40px; }
+
+        /* Lampu jalan */
+        .street-lamp {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 200px;
+            z-index: 4;
+        }
+
+        .lamp-post {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 150px;
+            background: #7f8c8d;
+            border-radius: 4px;
+        }
+
+        .lamp-head {
+            position: absolute;
+            bottom: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 20px;
+            background: #f39c12;
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 0 50px #f39c12, 0 0 100px #f1c40f;
+            animation: lampLight 2s infinite alternate;
+        }
+
+        @keyframes lampLight {
+            from { box-shadow: 0 0 50px #f39c12; }
+            to { box-shadow: 0 0 80px #f39c12, 0 0 120px #f1c40f; }
+        }
+
+        /* Tiang listrik */
+        .power-line {
+            position: absolute;
+            top: 200px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 2;
+        }
+
+        /* Kontainer pesan */
+        .message-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            width: 90%;
+            max-width: 700px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            animation: glowPulse 3s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from { box-shadow: 0 0 30px rgba(255, 255, 255, 0.2); }
+            to { box-shadow: 0 0 60px rgba(255, 255, 255, 0.4); }
+        }
+
+        .message {
+            font-size: 2em;
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+            margin-bottom: 20px;
+            animation: fadeInUp 2s ease;
+        }
+
+        .message-sub {
+            font-size: 1.2em;
+            color: #f1c40f;
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .highlight {
+            color: #f39c12;
+            font-weight: bold;
+            text-shadow: 0 0 20px #f39c12;
+        }
+
+        .names {
+            margin-top: 30px;
+            font-size: 1.3em;
+            color: #ecf0f1;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 20px;
+        }
+
+        .names span {
+            color: #f1c40f;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.5em;
+        }
+
+        /* Tombol kembali ke atas (opsional) */
+        .footer-note {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8em;
+            z-index: 10;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .message {
+                font-size: 1.5em;
+            }
+            
+            .message-sub {
+                font-size: 1em;
+            }
+            
+            .moon {
+                width: 50px;
+                height: 50px;
+                top: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="night-scene">
+        <!-- Bintang-bintang -->
+        <div class="stars" id="stars"></div>
+        
+        <!-- Bintang jatuh -->
+        <div class="shooting-star" style="top: 20%; left: -10%; animation-delay: 0s;"></div>
+        <div class="shooting-star" style="top: 40%; left: -15%; animation-delay: 3s;"></div>
+        <div class="shooting-star" style="top: 60%; left: -5%; animation-delay: 6s;"></div>
+        <div class="shooting-star" style="top: 30%; left: -20%; animation-delay: 9s;"></div>
+        
+        <!-- Bulan -->
+        <div class="moon">
+            <div class="moon-crater"></div>
+            <div class="moon-crater"></div>
+            <div class="moon-crater"></div>
+        </div>
+        
+        <!-- Awan -->
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        
+        <!-- Tiang listrik -->
+        <div class="power-line"></div>
+        
+        <!-- Kota -->
+        <div class="city-skyline">
+            <div class="building building1"></div>
+            <div class="building building2"></div>
+            <div class="building building3"></div>
+            <div class="building building4"></div>
+            <div class="building building5"></div>
+            <div class="building building6"></div>
+            <div class="building building7"></div>
+            <div class="building building8"></div>
+            <div class="building building9"></div>
+        </div>
+        
+        <!-- Lampu jalan -->
+        <div class="street-lamp">
+            <div class="lamp-post"></div>
+            <div class="lamp-head"></div>
+        </div>
+        
+        <!-- Pesan utama -->
+        <div class="message-container">
+            <div class="message">
+                <p>"Maaf karena pernah membiarkanmu sendirian</p>
+                <p>sekarang aku tau rasanya <span class="highlight">kesepian</span>"</p>
+            </div>
+            <div class="message-sub">
+                Di malam yang sunyi ini, aku merindukanmu
+            </div>
+            <div class="names">
+                <span>Fajar</span> untuk <span>Shinta</span>
+            </div>
+            <div style="margin-top: 15px; color: #bdc3c7; font-size: 0.9em;">
+                Bandung, 19 Februari 2026 • 23:15 WIB
+            </div>
+        </div>
+        
+        <div class="footer-note">
+            ✨ Di bawah langit malam Bandung, aku menunggumu ✨
+        </div>
+    </div>
+
+    <script>
+        // Membuat bintang-bintang secara dinamis
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Posisi random
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                
+                // Ukuran random (1-4px)
+                const size = Math.random() * 3 + 1;
+                
+                // Opacity random (0.3 - 1)
+                const opacity = Math.random() * 0.7 + 0.3;
+                
+                // Durasi kedip random (1-5 detik)
+                const duration = Math.random() * 4 + 1;
+                
+                star.style.top = top + '%';
+                star.style.left = left + '%';
+                star.style.setProperty('--size', size + 'px');
+                star.style.setProperty('--opacity', opacity);
+                star.style.setProperty('--duration', duration + 's');
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Tambahan efek: pesan berkedip pelan
+        function addMessageEffect() {
+            const message = document.querySelector('.message');
+            let hue = 0;
+            
+            setInterval(() => {
+                hue = (hue + 1) % 360;
+                message.style.textShadow = `0 0 20px rgba(255, 255, 255, 0.8)`;
+            }, 100);
+        }
+        
+        // Panggil fungsi saat halaman dimuat
+        window.onload = function() {
+            createStars();
+            // addMessageEffect(); // opsional
+        };
+    </script>
+</body>
+</html>
